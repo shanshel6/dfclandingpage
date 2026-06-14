@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="ar-IQ" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c5fc7" />
+  <meta name="description" content="حمّل تطبيق DFC وتسوق من الصين مع التوصيل إلى العراق." />
+  <meta property="og:title" content="حمّل تطبيق DFC" />
+  <meta property="og:description" content="تسوّق من الصين واستلم طلباتك بالعراق بسهولة." />
+  <meta property="og:type" content="website" />
+  <title>حمّل تطبيق DFC</title>
+
+  <style>
+    :root {
+      --blue-950: #062756;
+      --blue-900: #073a78;
+      --blue-700: #0c5fc7;
+      --blue-600: #1475e8;
+      --blue-100: #eaf4ff;
+      --orange: #ff8a24;
+      --white: #ffffff;
+      --ink: #09213f;
+      --muted: #5f7189;
+      --shadow: 0 24px 70px rgba(3, 37, 83, 0.20);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(82, 176, 255, .32), transparent 34%),
+        radial-gradient(circle at 90% 90%, rgba(255, 138, 36, .18), transparent 32%),
+        linear-gradient(145deg, #e8f5ff 0%, #f7fbff 48%, #e7f2ff 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(2px);
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 280px;
+      height: 280px;
+      top: -120px;
+      right: -80px;
+      background: linear-gradient(145deg, rgba(20,117,232,.35), rgba(12,95,199,.08));
+    }
+
+    body::after {
+      width: 220px;
+      height: 220px;
+      bottom: -90px;
+      left: -70px;
+      background: linear-gradient(145deg, rgba(255,138,36,.22), rgba(255,255,255,.2));
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(100%, 1060px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+    }
+
+    .card {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 34px;
+      padding: clamp(28px, 5vw, 58px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 34px;
+      background: rgba(255,255,255,.78);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      left: -190px;
+      top: -190px;
+      background: radial-gradient(circle, rgba(20,117,232,.22), rgba(20,117,232,0) 68%);
+      pointer-events: none;
+    }
+
+    .content { position: relative; z-index: 2; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--blue-600), var(--blue-900));
+      box-shadow: 0 14px 28px rgba(12,95,199,.24);
+    }
+
+    .brand-mark svg { width: 35px; height: 35px; }
+
+    .brand-name {
+      line-height: 1;
+      text-align: right;
+    }
+
+    .brand-name strong {
+      display: block;
+      color: var(--blue-900);
+      font-size: 30px;
+      letter-spacing: .5px;
+    }
+
+    .brand-name span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .4px;
+      direction: ltr;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--blue-900);
+      background: var(--blue-100);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(255,138,36,.14);
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      color: var(--blue-950);
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.12;
+      letter-spacing: -1.4px;
+    }
+
+    h1 .accent { color: var(--blue-600); }
+
+    .lead {
+      max-width: 610px;
+      margin: 18px 0 22px;
+      color: var(--muted);
+      font-size: clamp(17px, 2.4vw, 20px);
+      line-height: 1.85;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 26px;
+    }
+
+    .feature {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 1px solid #d8e9fa;
+      border-radius: 999px;
+      background: rgba(255,255,255,.9);
+      color: #31506f;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .feature svg {
+      width: 17px;
+      height: 17px;
+      color: var(--blue-600);
+    }
+
+    .download-label {
+      margin: 0 0 11px;
+      color: var(--blue-950);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .store-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .store-button {
+      position: relative;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 13px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 18px;
+      color: var(--white);
+      background: linear-gradient(145deg, #0a203d, #020a13);
+      text-decoration: none;
+      box-shadow: 0 13px 30px rgba(5,26,51,.18);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .store-button:hover,
+    .store-button:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(5,26,51,.24);
+      outline: none;
+      border-color: rgba(69,157,255,.65);
+    }
+
+    .store-button:active { transform: translateY(0); }
+
+    .store-button.recommended {
+      border-color: rgba(255,138,36,.95);
+      box-shadow: 0 16px 34px rgba(255,138,36,.18), 0 13px 30px rgba(5,26,51,.18);
+    }
+
+    .recommended-badge {
+      display: none;
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--orange);
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(255,138,36,.28);
+    }
+
+    .store-button.recommended .recommended-badge { display: block; }
+
+    .store-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      direction: ltr;
+    }
+
+    .store-icon svg { width: 36px; height: 36px; }
+
+    .store-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+      line-height: 1.15;
+    }
+
+    .store-copy small {
+      margin-bottom: 5px;
+      color: #c8d2df;
+      font-size: 11px;
+    }
+
+    .store-copy strong {
+      color: #fff;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .privacy-note {
+      margin: 14px 0 0;
+      color: #8190a2;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 500px;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+    }
+
+    .visual-glow {
+      position: absolute;
+      width: min(420px, 92%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 30%, rgba(255,255,255,.95) 0 5%, transparent 6%),
+        radial-gradient(circle at center, rgba(71,167,255,.36), rgba(12,95,199,.08) 62%, transparent 64%);
+    }
+
+    .route-line {
+      position: absolute;
+      width: 92%;
+      height: 62%;
+      border: 2px dashed rgba(12,95,199,.25);
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      transform: rotate(-8deg);
+    }
+
+    .flag {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 5px solid rgba(255,255,255,.9);
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 12px 26px rgba(4,39,84,.16);
+      font-size: 25px;
+    }
+
+    .flag.china { top: 12%; right: 8%; }
+    .flag.iraq { bottom: 12%; left: 4%; }
+
+    .phone {
+      width: min(292px, 74vw);
+      aspect-ratio: .53;
+      position: relative;
+      padding: 10px;
+      border: 3px solid #10253e;
+      border-radius: 44px;
+      background: #071628;
+      box-shadow: 0 30px 65px rgba(4,32,70,.30);
+      transform: rotate(-4deg);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      width: 34%;
+      height: 24px;
+      top: 14px;
+      left: 33%;
+      border-radius: 999px;
+      background: #071628;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 34px;
+      background: #f7fbff;
+      direction: rtl;
+    }
+
+    .app-top {
+      height: 25%;
+      padding: 42px 18px 20px;
+      color: white;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(255,255,255,.20), transparent 26%),
+        linear-gradient(150deg, var(--blue-600), var(--blue-900));
+    }
+
+    .app-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .mini-bag {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--orange);
+    }
+
+    .app-greeting {
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .search {
+      height: 40px;
+      margin: -20px 15px 14px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 13px;
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 8px 20px rgba(8,55,108,.12);
+      color: #9aabba;
+      font-size: 11px;
+    }
+
+    .screen-content { padding: 0 15px 18px; }
+
+    .category-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 17px;
+    }
+
+    .category {
+      text-align: center;
+      color: #4a627b;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .category-icon {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 5px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #e9f3ff;
+      font-size: 17px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 10px;
+      color: #163654;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .section-title span:last-child {
+      color: var(--blue-600);
+      font-size: 8px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .product {
+      overflow: hidden;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 7px 18px rgba(7,53,101,.08);
+    }
+
+    .product-image {
+      aspect-ratio: 1.25;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      background: linear-gradient(145deg, #edf6ff, #dbeeff);
+    }
+
+    .product:nth-child(2) .product-image { background: linear-gradient(145deg, #fff4e7, #ffe2c2); }
+    .product:nth-child(3) .product-image { background: linear-gradient(145deg, #f1edff, #e0d8ff); }
+    .product:nth-child(4) .product-image { background: linear-gradient(145deg, #e8fbf5, #cef3e8); }
+
+    .product-info { padding: 8px; }
+
+    .product-name {
+      height: 20px;
+      color: #2d455d;
+      font-size: 8px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .product-price {
+      margin-top: 6px;
+      color: var(--orange);
+      direction: ltr;
+      text-align: right;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .parcel {
+      position: absolute;
+      right: -8px;
+      bottom: 22%;
+      width: 92px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      color: white;
+      background: linear-gradient(145deg, #ffa34f, #f3730b);
+      box-shadow: 0 22px 38px rgba(243,115,11,.28);
+      transform: rotate(8deg);
+      z-index: 4;
+    }
+
+    .parcel svg { width: 48px; height: 48px; }
+
+    .floating-card {
+      position: absolute;
+      left: -6px;
+      top: 23%;
+      min-width: 146px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 16px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 16px 34px rgba(4,39,84,.15);
+      backdrop-filter: blur(10px);
+      transform: rotate(4deg);
+      z-index: 4;
+    }
+
+    .floating-card-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--blue-700);
+      background: var(--blue-100);
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--blue-950);
+      font-size: 12px;
+    }
+
+    .floating-card span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: #7890aa;
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .page { padding-inline: 14px; }
+
+      .card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 28px 22px 26px;
+        border-radius: 28px;
+      }
+
+      .content { text-align: center; }
+
+      .brand { justify-content: center; }
+      .brand-name { text-align: right; }
+      .eyebrow { margin-inline: auto; }
+      h1, .lead { margin-inline: auto; }
+      .features { justify-content: center; }
+      .download-label { text-align: center; }
+      .store-buttons { margin-inline: auto; }
+      .privacy-note { text-align: center; }
+
+      .visual {
+        min-height: 430px;
+        margin-top: 10px;
+      }
+
+      .phone { width: min(250px, 70vw); }
+      .floating-card { left: 4%; top: 22%; }
+      .parcel { right: 4%; bottom: 18%; }
+      .flag.china { right: 4%; }
+      .flag.iraq { left: 3%; }
+    }
+
+    @media (max-width: 540px) {
+      .page { padding: 10px; }
+
+      .card {
+        padding: 24px 16px 20px;
+        border-radius: 24px;
+      }
+
+      .brand-mark { width: 51px; height: 51px; border-radius: 16px; }
+      .brand-name strong { font-size: 26px; }
+
+      h1 {
+        font-size: clamp(35px, 11vw, 48px);
+        letter-spacing: -.8px;
+      }
+
+      .lead {
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .features { gap: 7px; margin-bottom: 22px; }
+      .feature { padding: 8px 10px; font-size: 11px; }
+
+      .store-buttons { grid-template-columns: 1fr; gap: 10px; }
+      .store-button { min-height: 68px; padding-inline: 18px; }
+      .store-copy strong { font-size: 17px; }
+
+      .visual { min-height: 390px; }
+      .phone { width: min(222px, 69vw); border-radius: 37px; }
+      .screen { border-radius: 28px; }
+      .phone::before { top: 12px; height: 20px; }
+      .app-top { padding-top: 36px; }
+
+      .floating-card {
+        min-width: 126px;
+        left: 0;
+        padding: 9px;
+      }
+
+      .floating-card-icon { width: 30px; height: 30px; }
+      .floating-card strong { font-size: 10px; }
+      .floating-card span { font-size: 8px; }
+
+      .parcel {
+        width: 73px;
+        height: 68px;
+        right: 0;
+      }
+
+      .parcel svg { width: 40px; height: 40px; }
+      .flag { width: 45px; height: 45px; font-size: 21px; border-width: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <div class="content">
+        <div class="brand" aria-label="DFC Direct From China">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M18 24h28l-2.2 25H20.2L18 24Z" fill="white"/>
+              <path d="M25 26v-5.2C25 15.9 28.1 12 32 12s7 3.9 7 8.8V26" stroke="#FF8A24" stroke-width="5" stroke-linecap="round"/>
+              <path d="M26 34h12" stroke="#0C5FC7" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-name">
+            <strong>DFC</strong>
+            <span>DIRECT FROM CHINA</span>
+          </div>
+        </div>
+
+        <div class="eyebrow">تطبيق التسوّق والشحن للعراق</div>
+
+        <h1 id="page-title">
+          تسوّق من الصين<br />
+          <span class="accent">واستلم بالعراق</span>
+        </h1>
+
+        <p class="lead">
+          بضائع وخيارات هواية بمكان واحد. اختار اللي يعجبك من الصين، وDFC يساعدك بالشراء والتوصيل للعراق بكل سهولة.
+        </p>
+
+        <div class="features" aria-label="مميزات التطبيق">
+          <span class="feature">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7 10 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            خيارات هواية
+          </span>
+          <span class="feature">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10v10H4V7Zm10 3h3l3 3v4h-6v-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg>
+            توصيل للعراق
+          </span>
+          <span class="feature">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M16.5 7H9.8A3.3 3.3 0 0 0 6.5 10.3c0 1.8 1.5 3.2 3.3 3.2h4.4a3.3 3.3 0 1 1 0 6.5H7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            أسعار تنافسية
+          </span>
+        </div>
+
+        <p class="download-label">حمّل التطبيق هسه:</p>
+
+        <div class="store-buttons">
+          <a
+            class="store-button"
+            id="app-store-button"
+            href="https://apps.apple.com/cn/app/dfc-%D8%AF%D9%8A-%D8%A7%D9%81-%D8%B3%D9%8A/id6760597610?l=en-GB"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="تحميل تطبيق DFC من App Store"
+          >
+            <span class="recommended-badge">المناسب لجهازك</span>
+            <span class="store-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path fill="white" d="M31.1 8.1c1.8-2.1 3-5 2.7-7.9-2.7.1-6 1.9-7.9 4-1.7 1.9-3.2 4.9-2.8 7.7 3 .2 6.1-1.5 8-3.8Zm6.8 17.4c-.1-6.3 5.1-9.4 5.3-9.6-2.9-4.2-7.4-4.8-9-4.9-3.8-.4-7.5 2.3-9.4 2.3-2 0-5-2.2-8.2-2.1-4.2.1-8.1 2.5-10.3 6.2-4.4 7.6-1.1 18.8 3.1 24.9 2.1 3 4.5 6.3 7.7 6.1 3.1-.1 4.3-2 8.1-2s4.9 2 8.2 1.9c3.4-.1 5.5-3 7.5-6 2.4-3.5 3.4-6.9 3.4-7.1-.1 0-6.4-2.5-6.4-9.7Z" transform="scale(.82) translate(5 3)"/>
+              </svg>
+            </span>
+            <span class="store-copy">
+              <small>متوفر على</small>
+              <strong>App Store</strong>
+            </span>
+          </a>
+
+          <a
+            class="store-button"
+            id="play-store-button"
+            href="https://play.google.com/store/apps/details?id=com.chinak.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="تحميل تطبيق DFC من Google Play"
+          >
+            <span class="recommended-badge">المناسب لجهازك</span>
+            <span class="store-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M7.6 5.5c-.7.8-1.1 2-1.1 3.4v30.2c0 1.4.4 2.6 1.1 3.4L25 24 7.6 5.5Z" fill="#31D158"/>
+                <path d="m30.8 17.8-5.8 6.2 5.8 6.2 8-4.5c2.3-1.3 2.3-3.4 0-4.7l-8-4.5v1.3Z" fill="#FFD60A"/>
+                <path d="M7.6 42.5c1.1 1.2 2.8 1.3 4.7.2l18.5-10.5L25 24 7.6 42.5Z" fill="#FF453A"/>
+                <path d="M7.6 5.5 25 24l5.8-8.2L12.3 5.3c-1.9-1.1-3.6-1-4.7.2Z" fill="#0A84FF"/>
+              </svg>
+            </span>
+            <span class="store-copy">
+              <small>متوفر على</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+        </div>
+
+        <p class="privacy-note">اضغط على المتجر المناسب لجهازك حتى تنتقل مباشرة لصفحة التحميل الرسمية.</p>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="visual-glow"></div>
+        <div class="route-line"></div>
+        <div class="flag china">🇨🇳</div>
+        <div class="flag iraq">🇮🇶</div>
+
+        <div class="floating-card">
+          <div class="floating-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h10v10H4V7Zm10 3h3l3 3v4h-6v-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <strong>من الصين للعراق</strong>
+            <span>طلبك صار أسهل</span>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="screen">
+            <div class="app-top">
+              <div class="app-top-row">
+                <div class="mini-logo">
+                  <span class="mini-bag">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 12H6L5 8Z" fill="white"/><path d="M8.5 9V6.8A3.5 3.5 0 0 1 12 3.3a3.5 3.5 0 0 1 3.5 3.5V9" stroke="#0C5FC7" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                  DFC
+                </div>
+                <span>☰</span>
+              </div>
+              <div class="app-greeting">شنو تريد تشتري اليوم؟</div>
+            </div>
+
+            <div class="search">⌕ &nbsp; دوّر على المنتجات</div>
+
+            <div class="screen-content">
+              <div class="category-row">
+                <div class="category"><div class="category-icon">📱</div>إلكترونيات</div>
+                <div class="category"><div class="category-icon">👟</div>أزياء</div>
+                <div class="category"><div class="category-icon">🏠</div>للبيت</div>
+                <div class="category"><div class="category-icon">🧸</div>أطفال</div>
+              </div>
+
+              <div class="section-title"><span>منتجات مختارة</span><span>عرض الكل</span></div>
+
+              <div class="products">
+                <div class="product">
+                  <div class="product-image">🎧</div>
+                  <div class="product-info"><div class="product-name">سماعة لاسلكية</div><div class="product-price">¥ 49</div></div>
+                </div>
+                <div class="product">
+                  <div class="product-image">⌚</div>
+                  <div class="product-info"><div class="product-name">ساعة ذكية</div><div class="product-price">¥ 89</div></div>
+                </div>
+                <div class="product">
+                  <div class="product-image">🎒</div>
+                  <div class="product-info"><div class="product-name">حقيبة عملية</div><div class="product-price">¥ 35</div></div>
+                </div>
+                <div class="product">
+                  <div class="product-image">💡</div>
+                  <div class="product-info"><div class="product-name">إضاءة منزلية</div><div class="product-price">¥ 28</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="parcel">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M9 20 32 9l23 11-23 11L9 20Z" fill="rgba(255,255,255,.95)"/>
+            <path d="M9 20v25l23 11V31L9 20Z" fill="rgba(255,255,255,.78)"/>
+            <path d="M55 20v25L32 56V31l23-11Z" fill="rgba(255,255,255,.9)"/>
+            <path d="m21 14 23 11v10" stroke="#FF8A24" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">DFC — Direct From China</div>
+  </main>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const appStore = document.getElementById('app-store-button');
+      const playStore = document.getElementById('play-store-button');
+
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /android/i.test(ua);
+
+      if (isIOS) {
+        appStore.classList.add('recommended');
+      } else if (isAndroid) {
+        playStore.classList.add('recommended');
+      }
+    })();
+  </script>
+</body>
+</html>
